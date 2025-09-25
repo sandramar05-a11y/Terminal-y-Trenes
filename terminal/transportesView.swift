@@ -1,39 +1,33 @@
-//
-//  transportesView.swift
-//  terminal
-//
-//  Created by WIN603 on 22/09/25.
-//
-
 import SwiftUI
 
 struct transportesView: View {
-    @State var pressed: Bool = false
+    @Binding var pressed: Bool
+    let name: String
+    let image: String
+    var index: Int
+    @Binding var selectedIndex: Int
     
-    
-    func LabelPresionado() -> CGFloat{
-        return pressed ? 0: 180
+    func labelPresionado() -> CGFloat {
+        return pressed ? 360: 0
     }
     
-    
     var body: some View {
-        VStack{
-            Label("Car", systemImage: "car")
-                .modifier(CardViewModifier(bgColor: Color.green))
-            
-                .rotationEffect(
-                    .degrees(LabelPresionado()))
+        VStack {
+            Label(name, systemImage: image)
+                .modifier(CardViewModifier(bgColor: Color.white))
+                .rotationEffect(.degrees(labelPresionado()))
                 .onTapGesture {
-                    withAnimation(){
+                    withAnimation(.easeInOut(duration: 0.5)) {
+                        selectedIndex = index
                         self.pressed.toggle()
                     }
-
+                    
                 }
-            
+            Text("index: \(selectedIndex)")
         }
     }
 }
 
 #Preview {
-    transportesView()
+    transportesView(pressed:.constant(false) ,name: "Barco", image: "sailboat", index: 0, selectedIndex: .constant(-1))
 }
